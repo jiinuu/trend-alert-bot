@@ -1,0 +1,41 @@
+# Enabled sources are fetched each run. Disabled sources are kept for reference.
+# type: rss | x_api | threads_api | youtube_api | linkedin_api
+sources:
+  - id: openai_news
+    name: OpenAI News
+    type: rss
+    url: https://openai.com/news/rss.xml
+    enabled: true
+
+  - id: deepmind_blog
+    name: Google DeepMind Blog
+    type: rss
+    url: https://deepmind.com/blog/feed/basic/
+    enabled: true
+
+  - id: deepseek_updates
+    name: DeepSeek Updates
+    type: rss
+    url: https://updates.deepseek.com/feed.xml
+    enabled: true
+
+  - id: meta_ai_blog
+    name: Meta AI Blog
+    type: rss
+    url: ""
+    enabled: false
+    notes: "No official RSS feed published; add a valid feed URL if you have one."
+
+  - id: x_bcherny
+    name: X @bcherny
+    type: x_api
+    handle: bcherny
+    enabled: false
+    notes: "Requires X API access and credentials."
+
+  - id: threads_choi_openai
+    name: Threads @choi.openai
+    type: threads_api
+    handle: choi.openai
+    enabled: false
+    notes: "Requires Threads API access and credentials."
