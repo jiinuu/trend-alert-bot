@@ -1,60 +1,41 @@
 # Trend Alert Bot
 
-AI trend digest bot that runs on cron and sends a summary to **Kakao Talk ("send to me")**.
+관심 RSS 소식을 모아 요약하고 카카오톡 나에게 보내기로 전달하는 Python 도구입니다.
 
-## What It Does
-- Pulls updates from RSS sources (OpenAI News, DeepMind Blog, DeepSeek Updates)
-- Filters by keywords (optional)
-- Sends a concise English digest to Kakao at 09:00 and 17:00 KST (via cron)
+- 피드 수집과 선택적 키워드 필터
+- 중복 항목 제외와 요약 생성
+- 카카오 알림과 상세 HTML 생성
 
-## Setup
-1. Create a virtualenv and install deps
-```bash
-cd "Trend Alert Bot"
-python -m venv .venv
-source .venv/bin/activate
+### 시작하기
+
+```sh
 pip install -r requirements.txt
-```
-
-2. Configure env
-```bash
-cp .env.example .env
-```
-Fill in:
-- `KAKAO_ACCESS_TOKEN`
-- `KAKAO_REST_API_KEY`
-- `KAKAO_REDIRECT_URI`
-- `KAKAO_DEFAULT_LINK_URL` (must be a public URL whose domain is registered in Kakao Product Link)
-- `KAKAO_TEXT_MAX` (Kakao text template max; defaults to 200)
-- `PUBLIC_BASE_URL` (optional; if set, Open button links to `/latest.html`)
-
-3. (Optional) keywords
-Edit `config/keywords.txt` to filter by keywords.
-
-4. Test run
-```bash
 python -m src.main
 ```
 
-5. Send to Kakao
-```bash
-python -m src.main --send
+기본 실행은 전송 없이 결과를 확인합니다. `config/`에서 소스·키워드를 정하고, [.env.example](.env.example)을 참고해 로컬 카카오 인증을 설정한 뒤 `python -m src.main --send`로 발송합니다.
+
+자동 실행은 별도 스케줄러 설정이 필요합니다. X·Threads 등 기본 비활성 소스는 추가 API 설정 없이 사용할 수 없습니다. 카카오 링크 도메인과 토큰 권한을 확인하고, 인증 정보는 커밋하지 마세요.
+
+[이전 상세 문서](https://github.com/jiinuu/trend-alert-bot/blob/078fa6f681fb0365fa679ae3af01c5c0e4d1f69e/README.md) — 개편 전 기록이며, 현재 안내와 다를 수 있습니다.
+
+---
+
+## English
+
+A Python tool that collects RSS updates, builds a digest, and sends it through Kakao's “send to me” feature.
+
+- Feed collection with optional keyword filtering
+- Duplicate filtering and digest formatting
+- Kakao messages and a detailed HTML page
+
+```sh
+pip install -r requirements.txt
+python -m src.main
 ```
 
-## Cron (KST)
-Add to crontab:
-```bash
-crontab -e
-```
-Then add:
-```cron
-TZ=Asia/Seoul
-0 9 * * * cd /Users/jinwoopark/Trend\ Alert\ Bot && /Users/jinwoopark/Trend\ Alert\ Bot/.venv/bin/python -m src.main --send
-0 17 * * * cd /Users/jinwoopark/Trend\ Alert\ Bot && /Users/jinwoopark/Trend\ Alert\ Bot/.venv/bin/python -m src.main --send
-```
+The default run previews without sending. Configure sources/keywords in `config/` and local Kakao credentials using [.env.example](.env.example), then run `python -m src.main --send` to deliver a message.
 
-## Notes
-- X/Threads sources are included but disabled by default because they require official API credentials.
-- Meta AI Blog does not publish an official RSS feed, so that source is disabled until you supply a valid feed URL.
-- Kakao text messages are length-limited; long digests are truncated to fit a single message.
-- A static digest page is written to `docs/latest.html` each run.
+Recurring execution requires a separate scheduler. Disabled sources such as X and Threads need additional API setup. Check registered link domains and token permissions, and never commit credentials.
+
+[Previous detailed documentation](https://github.com/jiinuu/trend-alert-bot/blob/078fa6f681fb0365fa679ae3af01c5c0e4d1f69e/README.md) — a historical snapshot that may differ from the current guide.
